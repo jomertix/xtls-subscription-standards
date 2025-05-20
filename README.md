@@ -35,13 +35,13 @@ All parameter names, header names, and string literals within the specification 
 
 ### 1.3 Content-Type Handling
 
-When processing a subscription response, the client application **must give priority** to the format indicated by the HTTP `Content-Type` header.
+When processing a subscription response, the client application **must give priority** to the format indicated by the HTTP `content-type` header.
 
 If the header is present and correctly specifies the response format (e.g., `application/json`, `text/plain`, or any other supported type), the client must attempt to parse the body accordingly.
 
-> **Note:** If `Content-Type` is missing, unrecognized, or inconsistent with the actual content, the client may fall back to alternative detection methods, such as guessing the format or using legacy parsing logic.
+> **Note:** If `content-type` is missing, unrecognized, or inconsistent with the actual content, the client may fall back to alternative detection methods, such as guessing the format or using legacy parsing logic.
 
-This mechanism allows for backward compatibility while encouraging explicit and correct use of `Content-Type` headers by servers.
+This mechanism allows for backward compatibility while encouraging explicit and correct use of `content-type` headers by servers.
 
 ---
 
