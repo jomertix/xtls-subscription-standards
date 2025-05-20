@@ -16,8 +16,8 @@ This document proposes to structure and generalize existing solutions to this pr
 The documentation consists of the following parts:
 
 * **[JSON Subscription Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-json-subscription.md)** — defines the structure and behavior of the subscription data format.
-* **[Info Headers Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/README.md/xtls-subscription-headers.md)** — outlines standard headers used for passing metadata and configuration context.
-* **[HWID Headers Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-hwid-headers.md)** — describes headers related to device and user identification.
+* **[Headers Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-subscription-headers.md)** — outlines standard headers used for passing metadata and configuration context.
+* **[Device Info Headers Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-hwid-headers.md)** — describes headers related to device and user identification.
 
 We will cover the key principles, requirements, and usage examples of this configuration distribution format, and define the behavior of client-side proxy applications when encountering this method of configuration delivery.
 

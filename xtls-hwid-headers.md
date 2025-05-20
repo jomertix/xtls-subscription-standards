@@ -1,4 +1,4 @@
-# Device Info Headers (HWID)
+# Device Info Headers Specification
 
 When a subscription is requested, the client sends a set of HTTP headers that provide information about the device. These headers help the server identify and adapt to the client environment.
 
