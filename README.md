@@ -153,7 +153,7 @@ If this parameter is present, the proxy client must set the corresponding connec
 Note:  
 If this parameter is absent or its value is declared as `NULL`, the client is free to set the connection name at its own discretion.
 
-### 3\. Meta-information
+### 3. Meta-information
 
 Along with the configuration file itself, the client can receive the following headers to represent additional meta-information:
 
@@ -193,7 +193,13 @@ If the header is absent, the client is free to set the value at its own discreti
 
 #### 3.3 subscription-userinfo
 
-Information about the traffic and expiration date of the group
+Information about the group's traffic and expiration date. Each field is optional. For example, if the upload field is missing, the client application should not display it. The same rule applies to any other field.
+
+Supported fields:  
+`upload` – number of bytes uploaded  
+`download` – number of bytes downloaded  
+`total` – total number of bytes  
+`expire` – date in Unix timestamp format (note: `0` does not mean “unlimited” or anything similar. `0` is a technically valid timestamp that refers to 00:00:00 UTC on January 1, 1970. In this case, the absence of the `expire` field means that the subscription has no expiration date.)
 
 Example:
 
