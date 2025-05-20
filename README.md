@@ -216,3 +216,16 @@ Example:
 ```
 profile-web-page-url: https://example.com/sub
 ```
+
+#### 3.5 announce
+
+> announce: string  
+> Announce in base64 UTF8 encoding
+
+The `announce` header is used to announce, broadcast an event, action, or deliver any other text message.
+
+Example:
+
+```
+announce: base64:0JLQn9CdINCd0JAg0KLQldCb0JXQktCY0JfQntCgINCh0KDQntCn0J3Qng==
+```
