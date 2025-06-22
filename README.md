@@ -31,7 +31,7 @@ The client application must only process subscriptions if they are delivered ove
 
 ### 1.2 Case Sensitivity
 
-All parameter names, header names, and string literals within the specification are case-sensitive. Clients must treat `Key`, `key`, and `KEY` as distinct values.
+All parameter names, header names, and string literals within the specification are case-insensitive. Clients must treat `Key`, `key`, and `KEY` as the same values.
 
 ### 1.3 Content-Type Handling
 
