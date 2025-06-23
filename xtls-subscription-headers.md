@@ -4,6 +4,10 @@ The article is organized into two sections: the first details the HTTP headers t
 
 ## 1 Client Request Headers
 
+#### 1.1 User-Agent
+
+The `User-Agent` header identifies the client application making the request to help servers tailor responses or analytics. It’s recommended to follow the product/version syntax and include your app’s name, version, and OS details in the parentheses for clarity and compatibility. For more details, see the [User-Agent header on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent)
+
 ## 2 Server Response Headers
 
 #### 2.1 content-disposition
