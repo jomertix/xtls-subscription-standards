@@ -1,8 +1,12 @@
 # Headers Specification
 
-When receiving a configuration from the server, the client may also process several additional HTTP headers containing meta-information. These headers allow extending the functionality of the user interface and client behavior without modifying the configuration file itself.
+The article is organized into two sections: the first details the HTTP headers the client sends when performing a subscription-retrieval request, and the second lists the headers the server returns in its response, which may include additional meta-information headers allowing the user interface and client behavior to be extended without modifying the configuration file itself.
 
-#### 1.1 content-disposition
+## 1 Client Request Headers
+
+## 2 Server Response Headers
+
+#### 2.1 content-disposition
 
 This header is primarily intended for web browsers and similar clients that render or download content directly. It instructs the browser to prompt the user to download the file with a suggested filename. However, application-level clients (such as mobile or desktop apps) typically do not need to use or rely on this header — they should handle filenames and downloads programmatically. Therefore, `content-disposition` is mostly relevant in HTTP contexts involving human interaction, such as when a user clicks a download link in a browser.
 
@@ -10,7 +14,7 @@ This header is required.
 
 ***
 
-#### 1.2 content-type
+#### 2.2 content-type
 
 The `content-type` header indicates the media type of the resource being sent. It helps the client understand how to process the content (e.g., application/json, text/plain, and etc.).
 
@@ -18,7 +22,7 @@ This header is required.
 
 ***
 
-#### 1.3 profile-title
+#### 2.3 profile-title
 
 > `profile-title`: string  
 > Profile name in base64 UTF8 encoding
@@ -39,7 +43,7 @@ This header is preferably required.
 
 ***
 
-#### 1.4 profile-update-interval
+#### 2.4 profile-update-interval
 
 > `profile-update-interval`: int  
 > Automatic configuration file update interval in hours
@@ -60,7 +64,7 @@ This header is preferably required.
 
 ***
 
-#### 1.5 subscription-userinfo
+#### 2.5 subscription-userinfo
 
 Information about the group's traffic and expiration date. Each field is optional. For **Example**, if the upload field is missing, the client application should not display it. The same rule applies to any other field.
 
@@ -80,7 +84,7 @@ This header is preferably required.
 
 ***
 
-#### 1.6 profile-web-page-url
+#### 2.6 profile-web-page-url
 
 Header containing the subscription link
 
@@ -94,7 +98,7 @@ This header is optional.
 
 ***
 
-#### 1.7 announce
+#### 2.7 announce
 
 > announce: string  
 > Announce in base64 UTF8 encoding
@@ -114,7 +118,7 @@ This header is optional.
 
 ***
 
-#### 1.8 support-url
+#### 2.8 support-url
 
 A link to the support or help page.
 
