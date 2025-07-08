@@ -43,6 +43,13 @@ If the header is present and correctly specifies the response format (e.g., `app
 
 This mechanism allows for backward compatibility while encouraging explicit and correct use of `content-type` headers by servers.
 
+### 1.4 HTTP Redirect Semantics
+
+Upon receiving a response with status code **301** or **308**, clients **must** update the stored URL to the one specified in the `Location` header and use that address for all subsequent requests.
+
+> **Note:** Other redirect status codes also should be correctly supported according to their definitions.  
+> For further details, see [MDN’s Redirection Messages reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status#redirection_messages)
+
 ---
 
 For further details, please refer to the respective specification documents linked above.
