@@ -1,55 +1,71 @@
 # Unified XTLS Subscription Standards
 
-Dear members of our large community!
-I invite you to an open discussion regarding the Xray-JSON Subscription format.
+This specification defines a unified JSON‑based subscription format and accompanying HTTP headers for distributing XTLS
+proxy configurations. It standardizes request/response semantics, device identification (HWID), and redirect handling to
+improve interoperability across client implementations.
 
-## 0. Abstract
+## Table of Contents
 
-Significant time has passed since the introduction of the V2ray-link standard for distributing configurations. With the global adoption of xray-core, there is a need for a more flexible and convenient way to distribute configurations for connecting to proxy services.
+1. [Overview](#1-overview)
+2. [Conventions & Scope](#2-conventions--scope)
+3. [JSON Subscription Specification](#3-json-subscription-specification)
+4. [Headers Specification](#4-headers-specification)
+5. [Device Identification (HWID) Specification](#5-device-identification-hwid-specification)
 
-The growing popularity of XTLS has led to an increase in the number of sellers and, consequently, their clients. Unfortunately, the technical expertise of these clients varies greatly, requiring more attention to certain configuration parameters to ensure the security of the proxy server.
+## 1. Overview
 
-In particular, we are talking about providing routing, DNS, and other settings. Currently, each client-side proxy application defines its own way of providing additional instructions and parameters, which negatively impacts the overall user experience.
+This specification consolidates existing XTLS subscription formats into a single, consistent JSON schema and a
+standardized set of HTTP headers, with explicit rules for HTTPS,
+content‑type, and redirects. It describes the key principles and requirements, provides usage examples of this
+configuration distribution format, and defines
+the behavior of client-side proxy applications when encountering this method of configuration delivery.
 
-This document proposes to structure and generalize existing solutions to this problem into a set of specifications for representing subscriptions in JSON format, request headers, and device identification (HWID).
+## 2. Conventions & Scope
 
-The documentation consists of the following parts:
+#### 2.1 Use of HTTPS
 
-* **[JSON Subscription Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-json-subscription.md)** — defines the structure and behavior of the subscription data format.
-* **[Headers Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-subscription-headers.md)** — outlines standard headers used for passing metadata and configuration context.
-* **[Device Info Headers Specification](https://github.com/jomertix/xtls-subscription-standards/blob/master/xtls-hwid-headers.md)** — describes headers related to device and user identification.
+The client application **MUST** only process subscriptions if they are delivered over an encrypted channel (HTTPS).  
+If the proxy client receives such content in plain text (HTTP), it must reject it and return an error.
 
-We will cover the key principles, requirements, and usage examples of this configuration distribution format, and define the behavior of client-side proxy applications when encountering this method of configuration delivery.
+#### 2.2 Case Sensitivity
 
-## 1. Agreement
+All parameter names, header names, and string literals within the specification are case‑insensitive. Clients must
+treat `Key`, `key`, and `KEY` as the same values.
 
-Before diving into specific formats, we must define general principles and constraints.
+#### 2.3 Content‑Type Handling
 
-### 1.1 Use of HTTPS
+When processing a subscription response, the client application must give priority to the format indicated by the HTTP
+`content-type` header.  
+If the header is present and correctly specifies the response format (e.g., `application/json`, `text/plain`), the
+client should parse accordingly.
 
-The client application must only process subscriptions if they are delivered over an encrypted channel (HTTPS). If the proxy client receives such content in plain text (HTTP), it must reject it and return an error.
+> **Note:** If `content-type` is missing, unrecognized, or inconsistent, the client should fall back to legacy parsing
+> logic for backward compatibility.
 
-### 1.2 Case Sensitivity
+#### 2.4 HTTP Redirect Semantics
 
-All parameter names, header names, and string literals within the specification are case-insensitive. Clients must treat `Key`, `key`, and `KEY` as the same values.
+Upon receiving a 301 or 308 response, clients **MUST** update the stored URL to the one in `Location` and use it for all
+subsequent requests.  
+Clients should also correctly handle other 3xx codes per the HTTP spec. For further details,
+see [MDN’s Redirection Messages reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status#redirection_messages)
 
-### 1.3 Content-Type Handling
+## 3. JSON Subscription Specification
 
-When processing a subscription response, the client application **must give priority** to the format indicated by the HTTP `content-type` header.
+**Summary:**
+Defines the structure and semantics of the subscription JSON payload.
+Read the full [JSON Subscription Specification](xtls-json-subscription.md)
 
-If the header is present and correctly specifies the response format (e.g., `application/json`, `text/plain`, or any other supported type), the client must attempt to parse the body accordingly.
+## 4. Headers Specification
 
-> **Note:** If `content-type` is missing, unrecognized, or inconsistent with the actual content, the client may fall back to alternative detection methods, such as guessing the format or using legacy parsing logic.
+**Summary:**  
+Outlines standard headers used for passing metadata and configuration context.
+Read the full [Headers Specification](xtls-subscription-headers.md)
 
-This mechanism allows for backward compatibility while encouraging explicit and correct use of `content-type` headers by servers.
+## 5. Device Identification (HWID) Specification
 
-### 1.4 HTTP Redirect Semantics
+**Summary:**
+Describes headers related to client and device identification.
+Read the full [Device Info Specification](xtls-hwid-headers.md)
 
-Upon receiving a response with status code **301** or **308**, clients **must** update the stored URL to the one specified in the `Location` header and use that address for all subsequent requests.
-
-> **Note:** Other redirect status codes also should be correctly supported according to their definitions.  
-> For further details, see [MDN’s Redirection Messages reference](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status#redirection_messages)
-
----
-
-For further details, please refer to the respective specification documents linked above.
+Please note that the HWID proposal is optional and its implementation is left to the discretion of application
+developers; however, if implemented, clients must fully adhere to all specified principles.
