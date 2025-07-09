@@ -53,18 +53,21 @@ see [MDN’s Redirection Messages reference](https://developer.mozilla.org/en-US
 
 **Summary:**
 Defines the structure and semantics of the subscription JSON payload.
+
 Read the full [JSON Subscription Specification](xtls-json-subscription.md)
 
 ## 4. Headers Specification
 
 **Summary:**  
 Outlines standard headers used for passing metadata and configuration context.
+
 Read the full [Headers Specification](xtls-subscription-headers.md)
 
 ## 5. Device Identification (HWID) Specification
 
 **Summary:**
 Describes headers related to client and device identification.
+
 Read the full [Device Info Specification](xtls-hwid-headers.md)
 
 Please note that the HWID proposal is optional and its implementation is left to the discretion of application
