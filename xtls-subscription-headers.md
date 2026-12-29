@@ -132,3 +132,12 @@ A link to the support or help page.
 
 This header is optional.
 
+***
+
+#### 2.9 profile-probe-config
+
+Optional header carrying a Base64-encoded JSON health probe configuration and report settings. It is defined in the
+[Health Probes Specification](xtls-health-probes.md).
+
+This header is optional.
+

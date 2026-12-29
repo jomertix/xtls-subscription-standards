@@ -11,6 +11,7 @@ improve interoperability across client implementations.
 3. [JSON Subscription Specification](#3-json-subscription-specification)
 4. [Headers Specification](#4-headers-specification)
 5. [Device Identification (HWID) Specification](#5-device-identification-hwid-specification)
+6. [Health Probes Specification](#6-health-probes-specification)
 
 ## 1. Overview
 
@@ -72,3 +73,13 @@ Read the full [Device Info Specification](xtls-hwid-headers.md)
 
 Please note that the HWID proposal is optional and its implementation is left to the discretion of application
 developers; however, if implemented, clients must fully adhere to all specified principles.
+
+## 6. Health Probes Specification
+
+**Summary:**
+Defines optional subscription metadata, client-side health probes, and result reporting.
+
+Read the full [Health Probes Specification](xtls-health-probes.md)
+
+Please note that the Health Probe extension is optional and its implementation is left to the discretion of application
+developers; however, if implemented, clients and servers must fully adhere to all specified principles.
